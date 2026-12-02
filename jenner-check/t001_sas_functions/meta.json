@@ -1,0 +1,1 @@
+{"bundle":"t001_sas_functions","source_file":"SAS_Functions.sas","source_blob_sha":"bc6d7fa77805ed55c4bc6cda58a6d2d492dcf0a4","source_commit":"7b58ed83b891dade7666856c7c860fd139cc88a5","notes":"Whole script, byte-identical; reads sashelp.cars and sashelp.baseball, no data files needed; autoexec only caps obs at 100."}

@@ -1,0 +1,71 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *SAS Functions - Concatenation;
+5          data cars;
+6          	set sashelp.cars;
+7
+8          	Total_MPG = sum(MPG_City,MPG_Highway);
+9          	City_Highway = catx('-',MPG_City,MPG_Highway);
+10
+11         proc print;
+NOTE: DATA WORK.CARS
+
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: The data set WORK.CARS has 100 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12         	title 'City and Highway MPG';
+13         	footnote 'MPG (Miles Per Gallon) is the average number of miles a car can drive using 1 gallon of gas.';
+14         run;
+NOTE: PROC PRINT data=WORK.CARS
+
+NOTE: PROC PRINT completed: 100 observations printed, 17 variables
+
+NOTE: There were 100 observations read from the data set WORK.CARS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+15
+16
+17
+18         /* SAS Functions - Substring */
+19         data baseball_players_reordered;
+20         	retain Name FirstName LastName;
+21         	set sashelp.baseball;
+22
+23         	*finds the position of the 1st space;
+24         	space = anyspace(name);
+25
+26         	/*extracts string from Name column starting at
+27         	1st space until the end*/
+28         	FirstName = substr(name,space);
+29
+30         	/*extracts string from Name column starting at
+31         	beginning until 2 positions before the space*/
+32         	LastName = substr(name,1,(space-2));
+33
+34
+35         proc print;
+NOTE: DATA WORK.BASEBALL_PLAYERS_REORDERED
+
+
+NOTE: There were 68 observations read from the data set SASHELP.BASEBALL.
+NOTE: The data set WORK.BASEBALL_PLAYERS_REORDERED has 68 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+36         	title 'Baseball Players';
+37         run;
+NOTE: PROC PRINT data=WORK.BASEBALL_PLAYERS_REORDERED
+
+NOTE: PROC PRINT completed: 68 observations printed, 27 variables
+
+NOTE: There were 68 observations read from the data set WORK.BASEBALL_PLAYERS_REORDERED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
